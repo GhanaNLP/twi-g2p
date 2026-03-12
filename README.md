@@ -1,4 +1,4 @@
-# twi-g2p 🇬🇭
+# twi-g2p
 
 **Asante-Twi Grapheme-to-Phoneme Converter for TTS Training**
 
