@@ -72,15 +72,15 @@ print(g2p.convert("kyɛ"))
 from twi_g2p import process_csv
 
 process_csv(
-    input_path="twi_dataset.csv",
+    input_path="data/sample_twi.csv",
     text_col="sentence",           # column with Twi text
     phoneme_col="phonemes",        # new column to add
     output_format="piper",
-    output_path="twi_dataset_g2p.csv",
+    output_path="sample_twi_g2p.csv",
 )
 ```
 
-Input (`twi_dataset.csv`):
+Input (`data/sample_twi.csv`):
 
 | id  | sentence        | audio_file    |
 |-----|-----------------|---------------|
@@ -88,7 +88,7 @@ Input (`twi_dataset.csv`):
 | 2   | ɔkwantuni       | 0002.wav      |
 | 3   | me da ase       | 0003.wav      |
 
-Output (`twi_dataset_g2p.csv`):
+Output (`data/sample_twi_g2p.csv`):
 
 | id  | sentence        | audio_file    | phonemes                        |
 |-----|-----------------|---------------|---------------------------------|
@@ -152,20 +152,20 @@ twi-g2p convert "me da ase" --format vits --no-tones
 
 ```bash
 # Basic usage
-twi-g2p process data.csv --text-col sentence --format piper
+twi-g2p process data/sample_twi.csv --text-col sentence --format piper
 
 # Custom output file and column name
-twi-g2p process data.csv \
+twi-g2p process data/sample_twi.csv \
     --text-col text \
     --phoneme-col piper_phones \
     --format piper \
-    --output data_with_phones.csv
+    --output data/sample_twi_phones.csv
 
 # TSV file
-twi-g2p process data.tsv --tsv --format vits
+twi-g2p process data/sample_twi.tsv --tsv --format vits
 
 # Without tone markers
-twi-g2p process data.csv --no-tones --format piper
+twi-g2p process data/sample_twi.csv --no-tones --format piper
 ```
 
 ### Process a HuggingFace dataset
@@ -191,10 +191,10 @@ twi-g2p hf username/twi-tts-data --format ipa
 
 ```bash
 # Print vocabulary to stdout
-twi-g2p vocab data.csv --text-col sentence
+twi-g2p vocab data/sample_twi.csv --text-col sentence
 
 # Save to file (one phone per line, for VITS phoneme_list.txt)
-twi-g2p vocab data.csv --output phones.txt --format piper
+twi-g2p vocab data/sample_twi.csv --output phones.txt --format piper
 ```
 
 ---
@@ -252,7 +252,7 @@ Based on Cho et al.'s Asante-Twi phone set:
 import pandas as pd
 from twi_g2p import process_dataframe
 
-df = pd.read_csv("data.csv")
+df = pd.read_csv("data/sample_twi.csv")
 df = process_dataframe(df, text_col="sentence", output_format="piper")
 print(df[["sentence", "phonemes"]].head())
 ```
@@ -268,14 +268,14 @@ from twi_g2p import process_csv
 
 # 1. Add phonemes to your dataset
 process_csv(
-    "recordings_metadata.csv",
+    "data/sample_twi.csv",
     text_col="text",
     phoneme_col="phonemes",
     output_format="piper",
 )
 
 # 2. Extract vocabulary for config.json
-# twi-g2p vocab recordings_metadata.csv --output phones.txt
+# twi-g2p vocab data/sample_twi.csv --output phones.txt
 ```
 
 See `examples/piper_integration.py` for a complete guide.
@@ -288,10 +288,10 @@ VITS expects a `phoneme_list.txt` and space-separated phone sequences:
 
 ```bash
 # Get phoneme inventory
-twi-g2p vocab data.csv --format vits --output phoneme_list.txt
+twi-g2p vocab data/sample_twi.csv --format vits --output phoneme_list.txt
 
 # Process dataset
-twi-g2p process data.csv --format vits --text-col text --phoneme-col phones
+twi-g2p process data/sample_twi.csv --format vits --text-col text --phoneme-col phones
 ```
 
 ---
@@ -352,4 +352,4 @@ MIT License — see [LICENSE](LICENSE).
 
 ## Acknowledgements
 
-Phone set based on the work of Cho et al. at Microsoft Language Development Center (Lisbon) and the University of Ghana (Accra). Developed in the context of building the first text-to-speech system for the Akan language.
+Phone set based on the work of Cho et al. at Microsoft Language Development Center (Lisbon) and the University of Ghana (Accra). Developed to advance building state of the art text-to-speech models for the Akan language.

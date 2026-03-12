@@ -49,13 +49,14 @@ dev = [
 twi-g2p = "twi_g2p.cli:main"
 
 [project.urls]
-Homepage = "https://github.com/your-org/twi-g2p"
-Issues = "https://github.com/your-org/twi-g2p/issues"
-Documentation = "https://github.com/your-org/twi-g2p#readme"
+Homepage = "https://github.com/GhanaNLP/twi-g2p"
+Issues = "https://github.com/GhanaNLP/twi-g2p/issues"
+Documentation = "https://github.com/GhanaNLP/twi-g2p#readme"
 
 [tool.setuptools.packages.find]
 where = ["."]
 include = ["twi_g2p*"]
+exclude = ["tests*", "examples*", "data*"]
 
 [tool.black]
 line-length = 100
