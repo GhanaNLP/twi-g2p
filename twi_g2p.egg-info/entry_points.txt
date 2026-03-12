@@ -1,0 +1,2 @@
+[console_scripts]
+twi-g2p = twi_g2p.cli:main

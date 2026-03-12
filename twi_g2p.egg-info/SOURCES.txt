@@ -1,0 +1,14 @@
+README.md
+pyproject.toml
+tests/test_g2p.py
+twi_g2p/__init__.py
+twi_g2p/cli.py
+twi_g2p/converter.py
+twi_g2p/dataset.py
+twi_g2p/phoneme_rules.py
+twi_g2p.egg-info/PKG-INFO
+twi_g2p.egg-info/SOURCES.txt
+twi_g2p.egg-info/dependency_links.txt
+twi_g2p.egg-info/entry_points.txt
+twi_g2p.egg-info/requires.txt
+twi_g2p.egg-info/top_level.txt
