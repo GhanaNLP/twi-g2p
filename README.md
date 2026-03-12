@@ -23,7 +23,7 @@ Built on the Asante-Twi phone set defined in IPA and X-SAMPA from:
 ## Installation
 
 ```bash
-git clone https://github.com/your-org/twi-g2p
+git clone https://github.com/GhanaNLP/twi-g2p
 cd twi-g2p
 pip install -e ".[all]"
 ```
