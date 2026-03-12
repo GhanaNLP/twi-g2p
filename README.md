@@ -23,22 +23,6 @@ Built on the Asante-Twi phone set defined in IPA and X-SAMPA from:
 ## Installation
 
 ```bash
-# Core (no extra dependencies)
-pip install twi-g2p
-
-# With HuggingFace support
-pip install "twi-g2p[hf]"
-
-# With pandas support
-pip install "twi-g2p[pandas]"
-
-# Everything
-pip install "twi-g2p[all]"
-```
-
-Or install from source:
-
-```bash
 git clone https://github.com/your-org/twi-g2p
 cd twi-g2p
 pip install -e ".[all]"
